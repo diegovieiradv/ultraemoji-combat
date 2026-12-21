@@ -1,52 +1,20 @@
-# UltraemojiCombat
+# Ultra Emoji Combat
 
-Jogo de simulacao de luta em Java com resultados aleatorios.
+Exercício de orientação a objetos em Java que simula uma luta fictícia no terminal. O programa mostra os participantes e sorteia vitória de um deles ou empate. Não é um jogo de ação: não há controles, rounds jogáveis, interface gráfica ou armazenamento.
 
-## Descricao
+## Como funciona
 
-Aplicacao console que modela um torneio de artes marciais ficticio ("Ultra Emoji Combat"). Lutadores sao cadastrados, categorizados por peso e combatem com resultados aleatorios.
+- [`Lutador`](src/Lutador.java) guarda os dados e as estatísticas de cada participante. A categoria é calculada pelo peso, com faixas leve, média e pesada no código.
+- [`Luta`](src/Luta.java) compara as categorias e impede que um lutador seja colocado contra si mesmo. Para o confronto aprovado, o resultado aleatório atualiza vitórias, derrotas ou empates.
+- [`Main`](src/Main.java) cria seis participantes de exemplo e simula o confronto entre Pretty Boy e Putscript. Não há cadastro interativo.
 
-## Funcionalidades
+## Como executar
 
-- Cadastro de lutadores com atributos (nome, nacionalidade, idade, peso, vitorias, derrotas)
-- Categorizacao automatica por peso (Leve, Medio, Pesado)
-- Marcacao de lutas entre lutadores da mesma categoria
-- Simulacao de luta com resultado aleatorio (empate, vitoria do desafiante, vitoria do campeo)
-- Exibicao de estatisticas dos lutadores
-
-## Tecnologias
-
-- **Linguagem:** Java (pura)
-- **Dependencias:** java.util.Random
-- **IDE:** IntelliJ IDEA
-
-## Como Rodar
+Com um JDK instalado, rode na raiz:
 
 ```bash
-# Compile
-javac -d out/production/UltraemojiCombat src/Lutador.java src/Luta.java src/Main.java
-
-# Execute
-java -cp out/production/UltraemojiCombat Main
+javac -encoding UTF-8 -d out src/*.java
+java -cp out Main
 ```
 
-Ou abra no IntelliJ IDEA e execute `Main.java`.
-
-## Estrutura
-
-```
-src/
-├── Main.java      # Ponto de entrada
-├── Lutador.java   # Classe lutador
-└── Luta.java      # Classe luta
-```
-
-## Categorias de Peso
-
-- **Leve:** ate 70.3 kg
-- **Medio:** ate 83.9 kg
-- **Pesado:** ate 120.2 kg
-
-## Licenca
-
-MIT License - Diego Vieira
+A saída apresenta os dois lutadores e o resultado. Como o sorteio usa `java.util.Random`, o resultado pode mudar a cada execução.
